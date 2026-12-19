@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 export class MissingKeyError extends Error {
   constructor(name, envName) {
-    super(`${name}: 환경변수 ${envName}에 API 키가 없습니다`);
+    super(`환경변수 ${envName}에 API 키가 없습니다`);
     this.name = "MissingKeyError";
   }
 }
@@ -27,7 +27,7 @@ function openaiAsk(cfg, { env, client, maxTokens }) {
       ],
     });
     const text = res.choices?.[0]?.message?.content;
-    if (!text) throw new Error(`${cfg.name}: 빈 응답`);
+    if (!text) throw new Error("빈 응답");
     return text.trim();
   };
 }
@@ -45,9 +45,9 @@ function anthropicAsk(cfg, { env, client, maxTokens }) {
       system,
       messages: [{ role: "user", content: prompt }],
     });
-    if (res.stop_reason === "refusal") throw new Error(`${cfg.name}: 모델이 답변을 거절했습니다`);
+    if (res.stop_reason === "refusal") throw new Error("모델이 답변을 거절했습니다");
     const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-    if (!text) throw new Error(`${cfg.name}: 빈 응답`);
+    if (!text) throw new Error("빈 응답");
     return text.trim();
   };
 }
