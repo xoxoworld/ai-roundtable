@@ -5,6 +5,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { loadConfig } from "../src/config.js";
+import { loadEnv } from "../src/env.js";
 import { createParticipant } from "../src/providers.js";
 import { runMeeting } from "../src/meeting.js";
 import { toMarkdown, meetingFilename } from "../src/transcript.js";
@@ -29,7 +30,7 @@ if (values.help || (!values.check && positionals.length === 0)) {
   process.stdout.write(HELP);
   process.exit(values.help ? 0 : 1);
 }
-if (existsSync(".env")) process.loadEnvFile(".env");
+const envInfo = loadEnv();
 
 // 수동 참석자 입력: 답을 붙여넣고 "." 한 줄로 끝낸다. 바로 "."이면 건너뜀.
 let lines;
@@ -54,6 +55,7 @@ const participants = config.participants.map((c) => createParticipant(c, opts));
 const moderator = createParticipant(config.moderator, opts);
 
 if (values.check) {
+  console.log(envInfo.file ? `.env 읽음: ${envInfo.file} (키 ${envInfo.keys.length}개: ${envInfo.keys.join(", ") || "없음"})` : `⚠ ${envInfo.warning}`);
   let bad = 0;
   for (const p of [...participants.filter((p) => !p.manual), moderator]) {
     try {
@@ -67,6 +69,7 @@ if (values.check) {
   process.exit(bad ? 1 : 0);
 }
 
+if (envInfo.warning) console.log(`⚠ ${envInfo.warning}`);
 const rounds = Number.parseInt(values.rounds, 10);
 if (!(rounds >= 1 && rounds <= 5)) {
   console.error("--rounds는 1~5 사이 숫자여야 합니다");
