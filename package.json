@@ -7,7 +7,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "start": "node bin/roundtable.js"
+    "start": "node bin/roundtable.js",
+    "setup": "node bin/setup.js"
   },
   "repository": {
     "type": "git",
