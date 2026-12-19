@@ -55,7 +55,15 @@ const participants = config.participants.map((c) => createParticipant(c, opts));
 const moderator = createParticipant(config.moderator, opts);
 
 if (values.check) {
-  console.log(envInfo.file ? `.env 읽음: ${envInfo.file} (키 ${envInfo.keys.length}개: ${envInfo.keys.join(", ") || "없음"})` : `⚠ ${envInfo.warning}`);
+  if (envInfo.file) {
+    console.log(`.env 읽음: ${envInfo.file} (키 ${envInfo.keys.length}개: ${envInfo.keys.join(", ") || "없음"})`);
+    for (const l of envInfo.lines) {
+      console.log(l.key ? `  ${l.key} = (${l.length}글자)${l.length ? "" : "  ← 값이 비어 있음"}` : `  (= 없는 줄, ${l.length}글자)  ← 키가 다음 줄로 넘어갔거나 형식이 틀림`);
+    }
+    if (envInfo.keys.length === 0) console.log("  → npm run setup 으로 키를 다시 넣어 보세요.");
+  } else {
+    console.log(`⚠ ${envInfo.warning}`);
+  }
   let bad = 0;
   for (const p of [...participants.filter((p) => !p.manual), moderator]) {
     try {

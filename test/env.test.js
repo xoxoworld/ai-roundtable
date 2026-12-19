@@ -42,3 +42,23 @@ test(".env가 없고 .env.txt만 있으면 그 사실을 알려 준다", () => {
   assert.equal(r.file, null);
   assert.match(r.warning, /\.env\.txt/);
 });
+
+import { setEnvText, describeEnv } from "../src/env.js";
+
+test("setEnvText: 있는 줄은 값만 바꾸고, 없는 키는 끝에 붙이고, 주석은 둔다", () => {
+  const out = setEnvText("# 설명\r\nA=\r\nB=old\n", { A: "1", C: "3" });
+  assert.equal(out, "# 설명\nA=1\nB=old\nC=3\n");
+});
+
+test("setEnvText: 빈 값은 기존 값을 지우지 않는다", () => {
+  assert.equal(setEnvText("A=keep\n", { A: "" }), "A=keep\n");
+});
+
+test("describeEnv: 줄마다 이름과 값 글자수, = 없는 줄을 알려 준다", () => {
+  const d = describeEnv("# c\nA=abc\nB=\nsk-ant-xxxxx\n");
+  assert.deepEqual(d, [
+    { key: "A", length: 3 },
+    { key: "B", length: 0 },
+    { key: null, length: 12 },
+  ]);
+});

@@ -21,8 +21,11 @@ Node.js 22 이상이 필요합니다.
 git clone https://github.com/xoxoworld/ai-roundtable.git
 cd ai-roundtable
 npm install
-cp .env.example .env   # 키를 채우세요
+npm run setup          # 키를 하나씩 물어보고 .env를 만들어 줍니다
 ```
+
+`npm run setup`은 키를 붙여넣으면 화면에 `*`로만 보여 주고 `.env`에 저장합니다. 이미 넣은 키는 Enter로 건너뛰면 그대로 남습니다.
+`.env`를 직접 고쳐도 됩니다(`.env.example`을 복사해서 `KEY=값` 형식으로).
 
 | 환경변수 | 어디서 받나 |
 |---|---|
@@ -37,7 +40,7 @@ ChatGPT Plus 같은 웹 구독과 API 요금은 따로입니다. 키가 없는 �
 ## 사용법
 
 ```bash
-npm start -- --check                                  # 각 참석자의 키와 모델이 동작하는지 확인
+npm start -- --check                                  # .env의 줄 상태와 각 참석자의 키·모델이 동작하는지 확인
 npm start -- "견적 승인 흐름을 이렇게 바꿔도 될까?"        # 2라운드 회의
 npm start -- "안건" --rounds 3 --out my-meetings     # 라운드 수, 저장 폴더 지정
 ```
