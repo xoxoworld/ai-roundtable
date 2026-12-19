@@ -1,0 +1,32 @@
+{
+  "name": "ai-roundtable",
+  "version": "0.1.0",
+  "description": "여러 AI가 한 안건을 두고 회의하는 CLI",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/roundtable.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xoxoworld/ai-roundtable.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/xoxoworld/ai-roundtable/issues"
+  },
+  "homepage": "https://github.com/xoxoworld/ai-roundtable#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "openai": "^7.80.0"
+  },
+  "type": "module",
+  "bin": {
+    "roundtable": "bin/roundtable.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

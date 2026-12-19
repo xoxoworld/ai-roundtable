@@ -1,0 +1,46 @@
+{
+  "maxTokens": 4000,
+  "moderator": {
+    "name": "진행자 (Claude)",
+    "type": "anthropic",
+    "model": "claude-opus-5-5",
+    "apiKeyEnv": "ANTHROPIC_API_KEY"
+  },
+  "participants": [
+    {
+      "name": "ChatGPT",
+      "type": "openai",
+      "model": "gpt-6.2-astra",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "role": "실무 관점: 실제로 만들고 운영할 때의 비용과 일정을 따진다"
+    },
+    {
+      "name": "Gemini",
+      "type": "openai",
+      "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "model": "gemini-3.8-flash",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "role": "반대 입장: 안건의 약점과 위험을 먼저 찾는다"
+    },
+    {
+      "name": "Claude",
+      "type": "anthropic",
+      "model": "claude-opus-5-5",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "role": "설계 관점: 구조와 장기 유지보수를 본다"
+    },
+    {
+      "name": "메타 뮤즈",
+      "type": "openai",
+      "baseURL": "https://api.meta.ai/v1",
+      "model": "muse-spark-1.1",
+      "apiKeyEnv": "META_API_KEY",
+      "role": "사용자 관점: 쓰는 사람이 무엇을 느낄지 본다"
+    },
+    {
+      "name": "피클",
+      "type": "manual",
+      "role": "피클 앱에 질문을 붙여넣고 답을 가져온다"
+    }
+  ]
+}
